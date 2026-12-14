@@ -44,7 +44,7 @@
 			android:resource="@array/preloaded_fonts" />
 
 		<activity
-			android:name="jp.ddo.hotmist.unicodepad.UnicodeActivity"
+			android:name="com.yaminokage.unicodepad.UnicodeActivity"
 			android:windowSoftInputMode="adjustResize"
 			android:exported="true">
 			<intent-filter>
@@ -96,6 +96,19 @@
 
 		<activity android:name="RestartActivity"
 			android:parentActivityName=".UnicodeActivity"/>
+
+		<service
+			android:name="com.yaminokage.unicodepad.YaminoKageImeService"
+			android:label="@string/ime_service_name"
+			android:permission="android.permission.BIND_INPUT_METHOD"
+			android:exported="true">
+			<intent-filter>
+				<action android:name="android.view.InputMethod" />
+			</intent-filter>
+			<meta-data
+				android:name="android.view.im"
+				android:resource="@xml/method" />
+		</service>
 
 		<provider
 			android:name="androidx.startup.InitializationProvider"

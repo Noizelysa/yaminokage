@@ -6,7 +6,7 @@ android {
     compileSdkVersion 36
 
     defaultConfig {
-        applicationId "jp.ddo.hotmist.unicodepad"
+        applicationId "com.yaminokage.unicodepad"
         minSdkVersion 21
         targetSdkVersion 36
         versionCode 81
@@ -51,7 +51,7 @@ android {
             versionNameSuffix "-fdroid"
         }
     }
-    namespace 'jp.ddo.hotmist.unicodepad'
+    namespace 'com.yaminokage.unicodepad'
     lint {
         disable 'ResourceType', 'GoogleAppIndexingWarning', 'NullSafeMutableLiveData'
     }
@@ -76,6 +76,7 @@ dependencies {
     implementation 'androidx.compose.material:material-icons-extended:1.6.5'
 
     playImplementation 'com.google.android.gms:play-services-ads-lite:22.3.0'
+    testImplementation 'junit:junit:4.13.2'
 }
 repositories {
     mavenCentral()

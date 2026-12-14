@@ -12,7 +12,7 @@
    limitations under the License.
  -->
 <resources>
-	<string name="app_name">UnicodePad</string>
+	<string name="app_name">YaminoKage</string>
 	<string name="delete">Delete</string>
 	<string name="desc">Detail</string>
 	<string name="find">Find</string>
@@ -39,6 +39,47 @@
 	<string name="edit">Input</string>
 	<string name="emoji">Emoji</string>
 	<string name="rsindex">RSIndex</string>
+	<string name="symbol_table">Symbols</string>
+	<string name="font_category">Fonts A-Z</string>
+	<string name="font_tap_type">Tap: Type</string>
+	<string name="font_tap_copy">Tap: Copy</string>
+	<string name="font_tap_hint">Long-press for character details</string>
+	<string name="font_copied_variant">Copied %1$s</string>
+	<string name="font_assets_empty">Bundled fonts (assets/fonts/): none yet — place .ttf/.otf files in assets/fonts/ to auto-load</string>
+	<string name="font_assets_found">Bundled fonts (assets/fonts/): %1$s</string>
+	<string name="ime_service_name">YaminoKage Fancy Keyboard</string>
+	<string name="ime_category">Fancy Text Keyboard</string>
+	<string name="ime_enable_title">Enable YaminoKage Keyboard</string>
+	<string name="ime_enable_summary_on">Enabled in system keyboard settings</string>
+	<string name="ime_enable_summary_off">Not enabled yet — tap to open system keyboard settings</string>
+	<string name="ime_select_title">Select YaminoKage Keyboard</string>
+	<string name="ime_select_summary_on">Currently selected as active input method</string>
+	<string name="ime_select_summary_off">Tap to switch active keyboard</string>
+	<string name="ime_custom_decor_title">Custom keyboard decoration</string>
+	<string name="ime_custom_decor_none">No custom prefix/suffix set</string>
+	<string name="ime_custom_prefix_hint">Prefix (e.g. ꧁༺ )</string>
+	<string name="ime_custom_suffix_hint">Suffix (e.g.  ༻꧂)</string>
+	<string name="ime_wrap_mode">Wrap Box</string>
+	<string name="ime_sym_drawer">Symbols</string>
+	<string name="ime_style_selection">Style Sel</string>
+	<string name="ime_open_wrap_box">Wrap Box</string>
+	<string name="ime_insert_decorated">Insert ✓</string>
+	<string name="ime_prefix_btn">+ %1$s</string>
+	<string name="ime_suffix_btn">%1$s +</string>
+	<string name="custom_board">Board</string>
+	<string name="board_add_item">+ Add</string>
+	<string name="board_rename">Rename</string>
+	<string name="board_reorder">Reorder</string>
+	<string name="board_reorder_hint">Long-press and drag any symbol to reorder</string>
+	<string name="board_new">+ Board</string>
+	<string name="board_name_hint">Board name</string>
+	<string name="board_symbol_hint">Symbol, character, or kaomoji</string>
+	<string name="board_item_label_hint">Optional label / name</string>
+	<string name="board_rename_item">Rename item</string>
+	<string name="board_add_to_board">+ Board</string>
+	<string name="board_added_toast">Added to %1$s</string>
+	<string name="board_empty_hint">Your board is empty. Tap "+ Add" or long-press any character in another tab to add it.</string>
+	<string name="data_custom_boards">Custom boards (%1$d)</string>
 	<string name="rsindex_group">Radical #%1$d (%2$s) %3$s</string>
 	<string name="rsindex_subgroup">Radical #%1$d (%2$s) %3$s / %4$d strokes</string>
 	<string name="normal">Default</string>
@@ -544,7 +585,7 @@
 	<string name="recent_desc">Maximum number of recent list</string>
 	<string name="theme_desc">Theme</string>
 
-	<string name="theme_dark">Dark</string>
+	<string name="theme_dark">Dark + Gold</string>
 	<string name="theme_light">Light</string>
 	<string name="theme_darktitle">Light + DarkTitle</string>
 	<string name="theme_system">System default</string>
@@ -576,9 +617,9 @@
 Copyright © 1991-2026 Unicode, Inc. All rights reserved.
 Distributed under the Terms of Use in
 http://www.unicode.org/copyright.html.</string>
-	<string name="legal_app" translatable="false">UnicodePad 2.20.0</string>
-	<string name="legal_app2" translatable="false">UnicodePad is licensed under the Apache License, Version2.0
-https://github.com/Ryosuke839/UnicodePad</string>
+	<string name="legal_app" translatable="false">YaminoKage 2.20.0</string>
+	<string name="legal_app2" translatable="false">YaminoKage is a fork of UnicodePad, licensed under the Apache License, Version 2.0
+https://github.com/Noizelysa/yaminokage</string>
 	<string name="legal_noto" translatable="false">Noto Color Emoji</string>
 	<string name="legal_noto2" translatable="false">Copyright 2013 Google LLC
 Licensed under the SIL Open Font License, Version 1.1
