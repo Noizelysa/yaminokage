@@ -23,6 +23,27 @@
 		<item name="drag_handle">@drawable/ic_drag_handle</item>
 		<item name="windowActionBar">false</item>
 		<item name="windowNoTitle">true</item>
+		<item name="colorPrimary">@color/yk_bg_toolbar</item>
+		<item name="colorPrimaryDark">@color/yk_bg_primary</item>
+		<item name="colorAccent">@color/yk_gold_primary</item>
+		<item name="colorControlActivated">@color/yk_gold_primary</item>
+		<item name="colorControlNormal">@color/yk_text_secondary</item>
+		<item name="colorControlHighlight">@color/yk_gold_highlight</item>
+		<item name="colorBackgroundFloating">@color/yk_bg_surface</item>
+		<item name="android:colorBackground">@color/yk_bg_primary</item>
+		<item name="android:windowBackground">@color/yk_bg_primary</item>
+		<item name="android:textColorPrimary">@color/yk_text_primary</item>
+		<item name="android:textColorSecondary">@color/yk_text_secondary</item>
+		<item name="android:textColorHint">@color/yk_text_hint</item>
+		<item name="android:textColorLink">@color/yk_gold_bright</item>
+		<item name="android:listDivider">@color/yk_divider</item>
+		<item name="actionBarTheme">@style/ThemeOverlay.YaminoKage.ActionBar</item>
+		<item name="actionBarPopupTheme">@style/ThemeOverlay.YaminoKage.Popup</item>
+		<item name="alertDialogTheme">@style/ThemeOverlay.YaminoKage.Dialog</item>
+		<item name="android:alertDialogTheme">@style/ThemeOverlay.YaminoKage.Dialog.Platform</item>
+		<item name="ykSurfaceColor">@color/yk_bg_surface</item>
+		<item name="ykCanvasBackground">@color/yk_bg_elevated</item>
+		<item name="ykGoldAccent">@color/yk_gold_primary</item>
 	</style>
 
 	<style name="Theme.Light" parent="Theme.AppCompat.Light">
@@ -32,6 +53,19 @@
 		<item name="drag_handle">@drawable/ic_drag_handle_light</item>
 		<item name="windowActionBar">false</item>
 		<item name="windowNoTitle">true</item>
+		<item name="colorPrimary">@color/yk_light_toolbar</item>
+		<item name="colorPrimaryDark">@color/yk_light_toolbar_dark</item>
+		<item name="colorAccent">@color/yk_light_gold_accent</item>
+		<item name="colorControlActivated">@color/yk_light_gold_accent</item>
+		<item name="colorControlHighlight">@color/yk_light_gold_highlight</item>
+		<item name="colorBackgroundFloating">@color/yk_light_surface</item>
+		<item name="android:colorBackground">@color/yk_light_bg</item>
+		<item name="android:windowBackground">@color/yk_light_bg</item>
+		<item name="android:textColorLink">@color/yk_light_gold_accent</item>
+		<item name="actionBarTheme">@style/ThemeOverlay.YaminoKage.Light.ActionBar</item>
+		<item name="ykSurfaceColor">@color/yk_light_toolbar</item>
+		<item name="ykCanvasBackground">@color/yk_light_surface</item>
+		<item name="ykGoldAccent">@color/yk_light_gold_accent</item>
 	</style>
 
 	<style name="Theme.Light.DarkActionBar" parent="Theme.AppCompat.Light.DarkActionBar">
@@ -41,7 +75,61 @@
 		<item name="drag_handle">@drawable/ic_drag_handle_light</item>
 		<item name="windowActionBar">false</item>
 		<item name="windowNoTitle">true</item>
+		<item name="colorPrimary">@color/yk_bg_toolbar</item>
+		<item name="colorPrimaryDark">@color/yk_bg_primary</item>
+		<item name="colorAccent">@color/yk_light_gold_accent</item>
+		<item name="colorControlActivated">@color/yk_light_gold_accent</item>
+		<item name="colorControlHighlight">@color/yk_light_gold_highlight</item>
+		<item name="colorBackgroundFloating">@color/yk_light_surface</item>
+		<item name="android:colorBackground">@color/yk_light_bg</item>
+		<item name="android:windowBackground">@color/yk_light_bg</item>
+		<item name="android:textColorLink">@color/yk_light_gold_accent</item>
+		<item name="actionBarTheme">@style/ThemeOverlay.YaminoKage.ActionBar</item>
+		<item name="actionBarPopupTheme">@style/ThemeOverlay.YaminoKage.Popup</item>
+		<item name="ykSurfaceColor">@color/yk_light_toolbar</item>
+		<item name="ykCanvasBackground">@color/yk_light_surface</item>
+		<item name="ykGoldAccent">@color/yk_light_gold_accent</item>
 	</style>
 
-    <style name="Theme.DayNight" parent="Theme.Light" />
+	<style name="Theme.DayNight" parent="Theme.Light" />
+
+	<style name="ThemeOverlay.YaminoKage.ActionBar" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+		<item name="android:textColorPrimary">@color/yk_gold_bright</item>
+		<item name="android:textColorSecondary">@color/yk_gold_primary</item>
+		<item name="colorControlNormal">@color/yk_gold_primary</item>
+		<item name="colorControlHighlight">@color/yk_gold_highlight</item>
+	</style>
+
+	<style name="ThemeOverlay.YaminoKage.Light.ActionBar" parent="ThemeOverlay.AppCompat.ActionBar">
+		<item name="android:textColorPrimary">@color/yk_light_gold_accent</item>
+		<item name="android:textColorSecondary">@color/yk_light_gold_accent</item>
+		<item name="colorControlNormal">@color/yk_light_gold_accent</item>
+		<item name="colorControlHighlight">@color/yk_light_gold_highlight</item>
+	</style>
+
+	<style name="ThemeOverlay.YaminoKage.Popup" parent="ThemeOverlay.AppCompat.Dark">
+		<item name="android:colorBackground">@color/yk_bg_surface</item>
+		<item name="android:textColorPrimary">@color/yk_text_primary</item>
+		<item name="android:textColorSecondary">@color/yk_text_secondary</item>
+		<item name="colorAccent">@color/yk_gold_primary</item>
+	</style>
+
+	<style name="ThemeOverlay.YaminoKage.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+		<item name="colorAccent">@color/yk_gold_primary</item>
+		<item name="colorControlActivated">@color/yk_gold_primary</item>
+		<item name="colorControlHighlight">@color/yk_gold_highlight</item>
+		<item name="android:colorBackground">@color/yk_bg_surface</item>
+		<item name="android:windowBackground">@color/yk_bg_surface</item>
+		<item name="android:textColorPrimary">@color/yk_text_primary</item>
+		<item name="android:textColorSecondary">@color/yk_text_secondary</item>
+	</style>
+
+	<style name="ThemeOverlay.YaminoKage.Dialog.Platform" parent="android:Theme.Material.Dialog.Alert">
+		<item name="android:colorAccent">@color/yk_gold_primary</item>
+		<item name="android:colorControlActivated">@color/yk_gold_primary</item>
+		<item name="android:colorBackground">@color/yk_bg_surface</item>
+		<item name="android:windowBackground">@color/yk_bg_surface</item>
+		<item name="android:textColorPrimary">@color/yk_text_primary</item>
+		<item name="android:textColorSecondary">@color/yk_text_secondary</item>
+	</style>
 </resources>

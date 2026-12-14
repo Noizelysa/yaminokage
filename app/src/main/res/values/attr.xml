@@ -19,4 +19,7 @@
 	<attr name="cancel" format="reference" />
 	<attr name="search" format="reference" />
 	<attr name="drag_handle" format="reference" />
+	<attr name="ykSurfaceColor" format="color" />
+	<attr name="ykCanvasBackground" format="color" />
+	<attr name="ykGoldAccent" format="color" />
 </resources>

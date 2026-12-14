@@ -40,7 +40,7 @@
 			android:resource="@array/preloaded_fonts" />
 
 		<activity
-			android:name="jp.ddo.hotmist.unicodepad.UnicodeActivity"
+			android:name="com.yaminokage.unicodepad.UnicodeActivity"
 			android:windowSoftInputMode="adjustResize"
 			android:exported="true">
 			<intent-filter>

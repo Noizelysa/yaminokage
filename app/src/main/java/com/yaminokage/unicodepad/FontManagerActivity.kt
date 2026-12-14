@@ -99,10 +99,10 @@ class FontManagerActivity : BaseActivity() {
                 setAdapter(this@FontManagerActivity.adapter, true)
                 setCanDragHorizontally(false)
                 setCanDragVertically(true)
+                recyclerView.clipToPadding = false
                 ViewCompat.setOnApplyWindowInsetsListener(recyclerView) { v, windowInsets ->
                     val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
-                    clipToPadding = false
-                    updatePadding(bottom = insets.bottom)
+                    v.updatePadding(bottom = insets.bottom)
                     WindowInsetsCompat.CONSUMED
                 }
             }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))

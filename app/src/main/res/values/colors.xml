@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- YaminoKage Dark + Gold Palette -->
+    <color name="yk_bg_primary">#0D0D10</color>
+    <color name="yk_bg_toolbar">#121216</color>
+    <color name="yk_bg_surface">#16161B</color>
+    <color name="yk_bg_elevated">#1E1E24</color>
+    <color name="yk_gold_primary">#D4AF37</color>
+    <color name="yk_gold_bright">#F2D06B</color>
+    <color name="yk_gold_dim">#9E7F26</color>
+    <color name="yk_gold_highlight">#40D4AF37</color>
+    <color name="yk_text_primary">#F4EFE6</color>
+    <color name="yk_text_secondary">#B8AF9E</color>
+    <color name="yk_text_hint">#7C7568</color>
+    <color name="yk_divider">#2A261E</color>
+
+    <!-- Light theme companion palette -->
+    <color name="yk_light_bg">#FAF7F0</color>
+    <color name="yk_light_surface">#FFFFFF</color>
+    <color name="yk_light_toolbar">#EFE8D8</color>
+    <color name="yk_light_toolbar_dark">#DFD5BE</color>
+    <color name="yk_light_gold_accent">#A67C00</color>
+    <color name="yk_light_gold_highlight">#33A67C00</color>
+</resources>

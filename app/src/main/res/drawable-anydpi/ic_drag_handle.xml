@@ -3,8 +3,8 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24"
-    android:tint="#FFFFFF"
-    android:alpha="0.8">
+    android:tint="@color/yk_gold_primary"
+    android:alpha="0.92">
   <path
       android:fillColor="#FFFFFF"
       android:pathData="M20,9H4v2h16V9zM4,15h16v-2H4V15z"/>

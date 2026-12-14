@@ -12,7 +12,7 @@
    limitations under the License.
  -->
 <resources>
-	<string name="app_name">UnicodePad</string>
+	<string name="app_name">YaminoKage</string>
 	<string name="delete">删除</string>
 	<string name="desc">详情</string>
 	<string name="find">查找</string>

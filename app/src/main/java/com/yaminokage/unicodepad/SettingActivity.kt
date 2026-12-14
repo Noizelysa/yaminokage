@@ -17,6 +17,7 @@
 
 package com.yaminokage.unicodepad
 
+import android.app.Activity
 import android.app.AlertDialog
 import android.content.ComponentName
 import android.content.Context
@@ -59,12 +60,12 @@ class SettingActivity : BaseActivity() {
 
             ViewCompat.setOnApplyWindowInsetsListener(this) { v, windowInsets ->
                 val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
-                v.updatePadding(insets.left, 0, insets.right)
+                v.updatePadding(left = insets.left, right = insets.right)
                 windowInsets
             }
         })
         if (savedInstanceState == null) {
-            fragmentManager.beginTransaction()
+            supportFragmentManager.beginTransaction()
                 .replace(R.id.settingContent, MyPreferenceFragment())
                 .commit()
         }
@@ -75,11 +76,11 @@ class SettingActivity : BaseActivity() {
         return true
     }
 
-    class MyPreferenceFragment : PreferenceFragment(), Preference.OnPreferenceChangeListener {
+    class MyPreferenceFragment : PreferenceFragmentCompat(), Preference.OnPreferenceChangeListener {
         private val adCompat: AdCompat = AdCompatImpl()
 
-        override fun onCreate(savedInstanceState: Bundle?) {
-            super.onCreate(savedInstanceState)
+        override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+            val act = requireActivity()
             addPreferencesFromResource(R.xml.setting)
             fun setEntry(it: ListPreference) = run {
                 it.onPreferenceChangeListener = this
@@ -126,7 +127,7 @@ class SettingActivity : BaseActivity() {
             setValue(findPreference("columnl")!!)
             findPreference<Preference>("tabs")!!.also {
                 it.setOnPreferenceClickListener {
-                    startActivity(Intent(activity, TabsActivity::class.java))
+                    startActivity(Intent(act, TabsActivity::class.java))
                     true
                 }
             }
@@ -143,7 +144,7 @@ class SettingActivity : BaseActivity() {
                 true
             }
             findPreference<Preference>("ime_select")?.setOnPreferenceClickListener {
-                (activity.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
+                (act.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
                     ?.showInputMethodPicker()
                 true
             }
@@ -177,7 +178,7 @@ class SettingActivity : BaseActivity() {
                     }
                 }
             }
-            preferenceScreen.let {
+            preferenceScreen?.let {
                 for (i in 0 until it.preferenceCount) {
                     val pref = it.getPreference(i)
                     pref.isIconSpaceReserved = false
@@ -188,10 +189,7 @@ class SettingActivity : BaseActivity() {
                     }
                 }
             }
-            activity.setResult(RESULT_OK)
-        }
-
-        override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+            act.setResult(Activity.RESULT_OK)
         }
 
         override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -211,21 +209,22 @@ class SettingActivity : BaseActivity() {
         }
 
         private fun updateKeyboardSummaries() {
-            val imm = activity.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
-            val enabled = imm?.enabledInputMethodList?.any { it.packageName == activity.packageName } == true
+            val act = activity ?: return
+            val imm = act.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+            val enabled = imm?.enabledInputMethodList?.any { it.packageName == act.packageName } == true
             findPreference<Preference>("ime_enable")?.summary = getString(
                 if (enabled) R.string.ime_enable_summary_on else R.string.ime_enable_summary_off
             )
             val currentIme = try {
-                Settings.Secure.getString(activity.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
+                Settings.Secure.getString(act.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
             } catch (_: SecurityException) {
                 null
             }
-            val selected = currentIme?.startsWith("${activity.packageName}/") == true
+            val selected = currentIme?.startsWith("${act.packageName}/") == true
             findPreference<Preference>("ime_select")?.summary = getString(
                 if (selected) R.string.ime_select_summary_on else R.string.ime_select_summary_off
             )
-            val pref = PreferenceManager.getDefaultSharedPreferences(activity)
+            val pref = PreferenceManager.getDefaultSharedPreferences(act)
             val p = pref.getString(YaminoKageImeService.PREF_CUSTOM_PREFIX, "") ?: ""
             val s = pref.getString(YaminoKageImeService.PREF_CUSTOM_SUFFIX, "") ?: ""
             findPreference<Preference>("ime_custom_decor")?.summary = if (p.isEmpty() && s.isEmpty()) {
@@ -236,25 +235,26 @@ class SettingActivity : BaseActivity() {
         }
 
         private fun showCustomDecorDialog() {
-            val pref = PreferenceManager.getDefaultSharedPreferences(activity)
+            val act = requireActivity()
+            val pref = PreferenceManager.getDefaultSharedPreferences(act)
             val pad = (resources.displayMetrics.density * 12f).toInt()
-            val prefixEdit = EditText(activity).apply {
+            val prefixEdit = EditText(act).apply {
                 hint = getString(R.string.ime_custom_prefix_hint)
                 setText(pref.getString(YaminoKageImeService.PREF_CUSTOM_PREFIX, ""))
                 setSingleLine()
             }
-            val suffixEdit = EditText(activity).apply {
+            val suffixEdit = EditText(act).apply {
                 hint = getString(R.string.ime_custom_suffix_hint)
                 setText(pref.getString(YaminoKageImeService.PREF_CUSTOM_SUFFIX, ""))
                 setSingleLine()
             }
-            val container = LinearLayout(activity).apply {
+            val container = LinearLayout(act).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(pad, pad / 2, pad, 0)
                 addView(prefixEdit)
                 addView(suffixEdit)
             }
-            AlertDialog.Builder(activity)
+            AlertDialog.Builder(act)
                 .setTitle(R.string.ime_custom_decor_title)
                 .setView(container)
                 .setPositiveButton(android.R.string.ok) { _, _ ->
@@ -269,6 +269,7 @@ class SettingActivity : BaseActivity() {
         }
 
         override fun onPreferenceChange(preference: Preference, newValue: Any?): Boolean {
+            val act = requireActivity()
             if (preference.hasKey()) {
                 val key = preference.key
                 try {
@@ -278,73 +279,80 @@ class SettingActivity : BaseActivity() {
                     return false
                 }
                 if (key == "theme") {
-                    activity.recreate()
+                    act.recreate()
                 }
                 if (key == "emojicompat") {
-                    Toast.makeText(activity, R.string.theme_title, Toast.LENGTH_SHORT).show()
-                    activity.setResult(RESULT_FIRST_USER)
+                    Toast.makeText(act, R.string.theme_title, Toast.LENGTH_SHORT).show()
+                    act.setResult(Activity.RESULT_FIRST_USER)
                 }
                 if (key == "process_text") {
-                    val packageName = activity.packageName
+                    val packageName = act.packageName
                     val newState =
                         if (newValue as Boolean) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-                    activity.packageManager.setComponentEnabledSetting(
+                    act.packageManager.setComponentEnabledSetting(
                         ComponentName(packageName, "$packageName.UnicodeActivityAlias"),
                         newState, PackageManager.DONT_KILL_APP
                     )
                     return true
                 }
             }
-            preference.summary = if (preference is ListPreference) preference.entries[preference.findIndexOfValue(newValue.toString())] else newValue.toString()
+            preference.summary = if (preference is ListPreference) {
+                val idx = preference.findIndexOfValue(newValue.toString())
+                if (idx >= 0) preference.entries[idx] else newValue.toString()
+            } else {
+                newValue.toString()
+            }
             return true
         }
 
         private fun openPage(uri: String): Boolean {
+            val act = requireActivity()
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
-            if (activity.packageManager.queryIntentActivities(intent, 0).size > 0) {
+            if (act.packageManager.queryIntentActivities(intent, 0).size > 0) {
                 // Show web page
                 startActivity(intent)
             } else {
                 // Copy URI
-                (activity.getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).text = uri
-                Toast.makeText(activity, R.string.copied, Toast.LENGTH_SHORT).show()
+                (act.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).text = uri
+                Toast.makeText(act, R.string.copied, Toast.LENGTH_SHORT).show()
             }
             return true
         }
 
         override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
             super.onActivityResult(requestCode, resultCode, data)
-            if (requestCode == SETTING_EXPORT_CODE) if (resultCode == RESULT_OK && data != null) {
+            val act = activity ?: return
+            if (requestCode == SETTING_EXPORT_CODE) if (resultCode == Activity.RESULT_OK && data != null) {
                 val uri = data.data ?: return
-                val pref = PreferenceManager.getDefaultSharedPreferences(this.activity)
+                val pref = PreferenceManager.getDefaultSharedPreferences(act)
                 val padding = (resources.displayMetrics.density * 8f).toInt()
-                val cbSetting = CheckBox(this.activity).also {
+                val cbSetting = CheckBox(act).also {
                     it.setText(R.string.data_setting)
                     it.isChecked = true
                     it.setPadding(padding, padding, padding, padding)
                 }
-                val cbHistory = CheckBox(this.activity).also {
+                val cbHistory = CheckBox(act).also {
                     it.text = resources.getString(R.string.data_history, pref.getString("rec", null)?.let { str -> str.codePointCount(0, str.length) } ?: 0)
                     it.isChecked = true
                     it.setPadding(padding, padding, padding, padding)
                 }
-                val cbFavorite = CheckBox(this.activity).also {
+                val cbFavorite = CheckBox(act).also {
                     it.text = resources.getString(R.string.data_favorite, pref.getString("fav", null)?.let { str -> str.codePointCount(0, str.length) } ?: 0)
                     it.isChecked = true
                     it.setPadding(padding, padding, padding, padding)
                 }
-                val cbScroll = CheckBox(this.activity).also {
+                val cbScroll = CheckBox(act).also {
                     it.setText(R.string.data_scroll)
                     it.isChecked = true
                     it.setPadding(padding, padding, padding, padding)
                 }
-                val boardData = CustomBoardRepository.load(this.activity)
-                val cbCustomBoards = CheckBox(this.activity).also {
+                val boardData = CustomBoardRepository.load(act)
+                val cbCustomBoards = CheckBox(act).also {
                     it.text = resources.getString(R.string.data_custom_boards, boardData.boards.size)
                     it.isChecked = true
                     it.setPadding(padding, padding, padding, padding)
                 }
-                AlertDialog.Builder(this.activity).setView(LinearLayout(this.activity).also { hl ->
+                AlertDialog.Builder(act).setView(LinearLayout(act).also { hl ->
                     hl.orientation = LinearLayout.VERTICAL
                     hl.addView(cbSetting, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
                     hl.addView(cbHistory, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
@@ -353,7 +361,7 @@ class SettingActivity : BaseActivity() {
                     hl.addView(cbCustomBoards, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
                 }).setTitle(R.string.exported_data).setPositiveButton(R.string.export_confirm) { _: DialogInterface, _: Int ->
                     try {
-                        (this.activity.contentResolver.openOutputStream(uri) ?: throw IOException()).use { stream ->
+                        (act.contentResolver.openOutputStream(uri) ?: throw IOException()).use { stream ->
                             stream.write(JSONObject().also { obj ->
                                 obj.put("unicodepad_version", 47)
                                 if (cbSetting.isChecked) {
@@ -407,29 +415,29 @@ class SettingActivity : BaseActivity() {
                                 }
                             }.toString(2).encodeToByteArray())
                         }
-                        Toast.makeText(this.activity, R.string.exported_notice, Toast.LENGTH_SHORT).show()
+                        Toast.makeText(act, R.string.exported_notice, Toast.LENGTH_SHORT).show()
                     } catch (e: IOException) {
-                        Toast.makeText(this.activity, resources.getString(R.string.export_fail_io, e), Toast.LENGTH_LONG).show()
+                        Toast.makeText(act, resources.getString(R.string.export_fail_io, e), Toast.LENGTH_LONG).show()
                         e.printStackTrace()
                     }
                 }.setNegativeButton(android.R.string.cancel) { _, _ -> }.create().show()
             }
-            if (requestCode == SETTING_IMPORT_CODE) if (resultCode == RESULT_OK && data != null) {
+            if (requestCode == SETTING_IMPORT_CODE) if (resultCode == Activity.RESULT_OK && data != null) {
                 val uri = data.data ?: return
                 try {
-                    (this.activity.contentResolver.openInputStream(uri) ?: throw IOException()).use { stream ->
+                    (act.contentResolver.openInputStream(uri) ?: throw IOException()).use { stream ->
                         try {
                             val obj = JSONObject(stream.readBytes().decodeToString())
                             if (!obj.has("unicodepad_version")) {
-                                Toast.makeText(this.activity, "This file is not exported from YaminoKage or UnicodePad.", Toast.LENGTH_LONG).show()
+                                Toast.makeText(act, "This file is not exported from YaminoKage or UnicodePad.", Toast.LENGTH_LONG).show()
                                 return@use
                             }
-                            if (obj.getInt("unicodepad_version") > 47) {
-                                Toast.makeText(this.activity, "This file is exported from a newer version of YaminoKage. Update and try again.", Toast.LENGTH_LONG).show()
+                            if (obj.optInt("unicodepad_version", 0) > 47) {
+                                Toast.makeText(act, "This file is exported from a newer version of YaminoKage. Update and try again.", Toast.LENGTH_LONG).show()
                                 return@use
                             }
                             val padding = (resources.displayMetrics.density * 8f).toInt()
-                            val cbSetting = CheckBox(this.activity).also {
+                            val cbSetting = CheckBox(act).also {
                                 it.setText(R.string.data_setting)
                                 if (obj.has("setting"))
                                     it.isChecked = true
@@ -437,11 +445,11 @@ class SettingActivity : BaseActivity() {
                                     it.isEnabled = false
                                 it.setPadding(padding, padding, padding, padding)
                             }
-                            val cbHistoryMerge = CheckBox(this.activity).also {
+                            val cbHistoryMerge = CheckBox(act).also {
                                 it.setText(R.string.data_merge)
                                 it.setPadding(padding * 2, padding, padding * 2, padding)
                             }
-                            val cbHistory = CheckBox(this.activity).also {
+                            val cbHistory = CheckBox(act).also {
                                 it.text = resources.getString(R.string.data_history, (obj.opt("rec") as? String)?.let { str -> str.codePointCount(0, str.length) } ?: 0)
                                 it.setOnCheckedChangeListener { _: CompoundButton, checked: Boolean ->
                                     cbHistoryMerge.isEnabled = checked
@@ -452,11 +460,11 @@ class SettingActivity : BaseActivity() {
                                     it.isEnabled = false
                                 it.setPadding(padding, padding, padding, padding)
                             }
-                            val cbFavoriteMerge = CheckBox(this.activity).also {
+                            val cbFavoriteMerge = CheckBox(act).also {
                                 it.setText(R.string.data_merge)
                                 it.setPadding(padding * 2, padding, padding * 2, padding)
                             }
-                            val cbFavorite = CheckBox(this.activity).also {
+                            val cbFavorite = CheckBox(act).also {
                                 it.text = resources.getString(R.string.data_favorite, (obj.opt("fav") as? String)?.let { str -> str.codePointCount(0, str.length) } ?: 0)
                                 it.setOnCheckedChangeListener { _: CompoundButton, checked: Boolean ->
                                     cbFavoriteMerge.isEnabled = checked
@@ -467,7 +475,7 @@ class SettingActivity : BaseActivity() {
                                     it.isEnabled = false
                                 it.setPadding(padding, padding, padding, padding)
                             }
-                            val cbScroll = CheckBox(this.activity).also {
+                            val cbScroll = CheckBox(act).also {
                                 it.setText(R.string.data_scroll)
                                 if (obj.has("scroll"))
                                     it.isChecked = true
@@ -482,7 +490,7 @@ class SettingActivity : BaseActivity() {
                                     null
                                 }
                             }
-                            val cbCustomBoards = CheckBox(this.activity).also {
+                            val cbCustomBoards = CheckBox(act).also {
                                 it.text = resources.getString(R.string.data_custom_boards, importedBoards?.boards?.size ?: 0)
                                 if (importedBoards != null)
                                     it.isChecked = true
@@ -490,7 +498,7 @@ class SettingActivity : BaseActivity() {
                                     it.isEnabled = false
                                 it.setPadding(padding, padding, padding, padding)
                             }
-                            AlertDialog.Builder(this.activity).setView(LinearLayout(this.activity).also { hl ->
+                            AlertDialog.Builder(act).setView(LinearLayout(act).also { hl ->
                                 hl.orientation = LinearLayout.VERTICAL
                                 hl.addView(cbSetting, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
                                 hl.addView(cbHistory, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
@@ -500,7 +508,7 @@ class SettingActivity : BaseActivity() {
                                 hl.addView(cbScroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
                                 hl.addView(cbCustomBoards, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
                             }).setTitle(R.string.imported_data).setPositiveButton(R.string.import_confirm) { _: DialogInterface, _: Int ->
-                                val pref = PreferenceManager.getDefaultSharedPreferences(this.activity)
+                                val pref = PreferenceManager.getDefaultSharedPreferences(act)
                                 val edit = pref.edit()
                                 if (cbSetting.isChecked) {
                                     obj.optJSONObject("setting")?.also {
@@ -514,7 +522,7 @@ class SettingActivity : BaseActivity() {
                                             (it.opt("ord_$key") as? Int)?.let { int -> edit.putInt("ord_$key", int) }
                                             (it.opt("single_$key") as? String)?.let { str -> edit.putString("single_$key", str) }
                                         }
-                                        it.put("page", if (pref.contains("page")) pref.getInt("page", 0) else null)
+                                        (it.opt("page") as? Int)?.let { int -> edit.putInt("page", int) }
                                         (it.opt("gridsize") as? String)?.let { str -> edit.putString("gridsize", str) }
                                         (it.opt("padding") as? String)?.let { str -> edit.putString("padding", str) }
                                         (it.opt("column") as? String)?.let { str -> edit.putString("column", str) }
@@ -536,7 +544,7 @@ class SettingActivity : BaseActivity() {
                                 }
                                 if (cbHistory.isChecked) {
                                     (obj.opt("rec") as? String)?.let {
-                                        val str = (if (cbHistoryMerge.isChecked) pref.getString("rec", "") else "") + it
+                                        val str = (if (cbHistoryMerge.isChecked) pref.getString("rec", "") ?: "" else "") + it
                                         val list = mutableListOf<Int>()
                                         var i = 0
                                         while (i < str.length) {
@@ -549,7 +557,7 @@ class SettingActivity : BaseActivity() {
                                 }
                                 if (cbFavorite.isChecked) {
                                     (obj.opt("fav") as? String)?.let {
-                                        val str = (if (cbFavoriteMerge.isChecked) pref.getString("fav", "") else "") + it
+                                        val str = (if (cbFavoriteMerge.isChecked) pref.getString("fav", "") ?: "" else "") + it
                                         val list = mutableListOf<Int>()
                                         var i = 0
                                         while (i < str.length) {
@@ -569,19 +577,19 @@ class SettingActivity : BaseActivity() {
                                     }
                                 }
                                 if (cbCustomBoards.isChecked && importedBoards != null) {
-                                    CustomBoardRepository.save(this.activity, importedBoards)
+                                    CustomBoardRepository.save(act, importedBoards)
                                 }
                                 edit.apply()
-                                Toast.makeText(this.activity, R.string.imported_notice, Toast.LENGTH_SHORT).show()
-                                this.activity.setResult(RESULT_FIRST_USER)
-                                this.activity.finish()
+                                Toast.makeText(act, R.string.imported_notice, Toast.LENGTH_SHORT).show()
+                                act.setResult(Activity.RESULT_FIRST_USER)
+                                act.finish()
                             }.setNegativeButton(android.R.string.cancel) { _, _ -> }.create().show()
                         } catch (e: JSONException) {
-                            Toast.makeText(this.activity, resources.getString(R.string.import_fail_json, e), Toast.LENGTH_LONG).show()
+                            Toast.makeText(act, resources.getString(R.string.import_fail_json, e), Toast.LENGTH_LONG).show()
                         }
                     }
                 } catch (e: IOException) {
-                    Toast.makeText(this.activity, resources.getString(R.string.import_fail_io, e), Toast.LENGTH_LONG).show()
+                    Toast.makeText(act, resources.getString(R.string.import_fail_io, e), Toast.LENGTH_LONG).show()
                     e.printStackTrace()
                 }
             }
